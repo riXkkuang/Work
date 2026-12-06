@@ -1,1 +1,457 @@
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAR MENU | 酒水与餐食菜单</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Noto Serif SC"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .menu-page {
+        border: none !important;
+        padding: 12mm 16mm !important;
+        max-width: 100% !important;
+      }
+    }
+
+    /* 极简细点引导线 */
+    .leader {
+      flex: 1;
+      border-bottom: 1px dotted currentColor;
+      opacity: 0.28;
+      margin: 0 0.75rem;
+      position: relative;
+      top: -0.32rem;
+    }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white transition-colors duration-300 font-serif antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- 顶部极简功能条（打印时自动隐藏） -->
+  <div class="no-print max-w-3xl mx-auto pt-6 px-6 sm:px-10 flex items-center justify-end gap-4 font-sans text-xs tracking-widest uppercase">
+    <button
+      onclick="document.documentElement.classList.toggle('dark')"
+      class="pb-0.5 border-b border-current opacity-60 hover:opacity-100 transition"
+    >
+      黑白反色
+    </button>
+    <button
+      onclick="window.print()"
+      class="pb-0.5 border-b border-current opacity-60 hover:opacity-100 transition"
+    >
+      打印菜单
+    </button>
+  </div>
+
+  <!-- 完整单页印刷排版主容器 -->
+  <main class="menu-page max-w-3xl mx-auto px-6 py-10 sm:px-12 sm:py-16">
+    
+    <!-- 主标题 -->
+    <header class="text-center pb-10 border-b border-black dark:border-white">
+      <h1 class="text-3xl sm:text-5xl font-medium tracking-[0.28em] uppercase pl-[0.28em]">
+        BAR MENU
+      </h1>
+      <p class="mt-3 text-sm sm:text-base tracking-[0.45em] pl-[0.45em] opacity-80">
+        酒水与餐食菜单
+      </p>
+    </header>
+
+    <!-- ======================== 第一部分：COCKTAILS 鸡尾酒 ======================== -->
+    <section class="pt-12 pb-12 border-b border-black/30 dark:border-white/30">
+      <div class="mb-10">
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.24em] uppercase">
+          COCKTAILS
+        </h2>
+        <p class="text-xs sm:text-sm tracking-[0.35em] opacity-65 mt-1">
+          鸡尾酒
+        </p>
+      </div>
+
+      <div class="space-y-11">
+        <!-- TIKI COCKTAILS -->
+        <div>
+          <div class="flex items-baseline justify-between border-b border-black/20 dark:border-white/20 pb-1.5 mb-5">
+            <h3 class="text-base sm:text-lg font-semibold tracking-[0.2em] uppercase">
+              TIKI COCKTAILS
+            </h3>
+            <span class="text-xs tracking-[0.2em] opacity-65">Tiki 鸡尾酒</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Mai Tai</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Zombie</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">98</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Navy Grog</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">98</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Painkiller</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Hurricane</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Jungle Bird</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLASSIC COCKTAILS -->
+        <div>
+          <div class="flex items-baseline justify-between border-b border-black/20 dark:border-white/20 pb-1.5 mb-5">
+            <h3 class="text-base sm:text-lg font-semibold tracking-[0.2em] uppercase">
+              CLASSIC COCKTAILS
+            </h3>
+            <span class="text-xs tracking-[0.2em] opacity-65">经典鸡尾酒</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Margarita</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Daiquiri</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Whiskey Sour</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Negroni</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Old Fashioned</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Mojito</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Martini</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Manhattan</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Cosmopolitan</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Espresso Martini</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">88</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Moscow Mule</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Gin Tonic</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Aperol Spritz</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wide">Paloma</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">78</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOCKTAILS -->
+        <div>
+          <div class="flex items-baseline justify-between border-b border-black/20 dark:border-white/20 pb-1.5 mb-5">
+            <h3 class="text-base sm:text-lg font-semibold tracking-[0.2em] uppercase">
+              MOCKTAILS
+            </h3>
+            <span class="text-xs tracking-[0.2em] opacity-65">无酒精鸡尾酒</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4">
+            <div>
+              <div class="flex items-baseline">
+                <span class="text-base sm:text-lg tracking-wide">Virgin Mojito</span>
+                <span class="leader"></span>
+                <span class="text-base sm:text-lg tabular-nums">68</span>
+              </div>
+              <p class="text-xs tracking-widest opacity-60 mt-0.5">无酒精莫吉托</p>
+            </div>
+
+            <div>
+              <div class="flex items-baseline">
+                <span class="text-base sm:text-lg tracking-wide">Shirley Temple</span>
+                <span class="leader"></span>
+                <span class="text-base sm:text-lg tabular-nums">68</span>
+              </div>
+              <p class="text-xs tracking-widest opacity-60 mt-0.5">秀兰·邓波儿</p>
+            </div>
+
+            <div>
+              <div class="flex items-baseline">
+                <span class="text-base sm:text-lg tracking-wide">Tropical Paradise</span>
+                <span class="leader"></span>
+                <span class="text-base sm:text-lg tabular-nums">68</span>
+              </div>
+              <p class="text-xs tracking-widest opacity-60 mt-0.5">热带天堂</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 第二部分：SOFT DRINKS 软饮 ======================== -->
+    <section class="pt-11 pb-11 border-b border-black/30 dark:border-white/30">
+      <div class="mb-7">
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.24em] uppercase">
+          SOFT DRINKS
+        </h2>
+        <p class="text-xs sm:text-sm tracking-[0.35em] opacity-65 mt-1">
+          软饮
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">神户自留地汤力水</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">28</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">苏打水</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">18</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">可乐</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">18</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">混合果汁</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">28</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 第三部分：COFFEE & NON-ALCOHOLIC 咖啡及软饮 ======================== -->
+    <section class="pt-11 pb-11 border-b border-black/30 dark:border-white/30">
+      <div class="mb-7">
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.24em] uppercase">
+          COFFEE &amp; NON-ALCOHOLIC
+        </h2>
+        <p class="text-xs sm:text-sm tracking-[0.35em] opacity-65 mt-1">
+          咖啡及软饮
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">美式</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">32</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">拿铁</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">38</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">抹茶拿铁</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">42</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">哈密瓜苏打</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">38</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">莓果苏打</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">38</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">热蒸汽奶</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">32</span>
+        </div>
+        <div class="flex items-baseline">
+          <span class="text-base sm:text-lg tracking-wider">英式早餐茶</span>
+          <span class="leader"></span>
+          <span class="text-base sm:text-lg tabular-nums">38</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 第四部分：FOOD MENU 餐食 ======================== -->
+    <section class="pt-12">
+      <div class="mb-10">
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.24em] uppercase">
+          FOOD MENU
+        </h2>
+        <p class="text-xs sm:text-sm tracking-[0.35em] opacity-65 mt-1">
+          餐食
+        </p>
+      </div>
+
+      <div class="space-y-11">
+        <!-- DESSERT -->
+        <div>
+          <div class="flex items-baseline justify-between border-b border-black/20 dark:border-white/20 pb-1.5 mb-5">
+            <h3 class="text-base sm:text-lg font-semibold tracking-[0.2em] uppercase">
+              DESSERT
+            </h3>
+            <span class="text-xs tracking-[0.2em] opacity-65">甜品</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">纽约芝士蛋糕（切件）</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">48</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">提拉米苏</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">48</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMALL PLATES -->
+        <div>
+          <div class="flex items-baseline justify-between border-b border-black/20 dark:border-white/20 pb-1.5 mb-5">
+            <h3 class="text-base sm:text-lg font-semibold tracking-[0.2em] uppercase">
+              SMALL PLATES
+            </h3>
+            <span class="text-xs tracking-[0.2em] opacity-65">小食</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">糖渍小番茄</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">38</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">奶油奶酪脆</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">48</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">墨西哥玉米片</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">48</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">芥末黄瓜</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">38</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">牛肉薄脆</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">68</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">酒渍葡萄</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">38</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARCUTERIE & CHEESE -->
+        <div>
+          <div class="flex items-baseline justify-between border-b border-black/20 dark:border-white/20 pb-1.5 mb-5">
+            <h3 class="text-base sm:text-lg font-semibold tracking-[0.2em] uppercase">
+              CHARCUTERIE &amp; CHEESE
+            </h3>
+            <span class="text-xs tracking-[0.2em] opacity-65">冷切与奶酪</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3">
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">火腿拼盘</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">98</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="text-base sm:text-lg tracking-wider">芝士板</span>
+              <span class="leader"></span>
+              <span class="text-base sm:text-lg tabular-nums">98</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
